@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Framework - Edidson Rodriguez</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header con información personal -->
+    <header>
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-info">
+                    <h1>Spring Framework</h1>
+                    <p class="matricula">Framework de desarrollo para aplicaciones Java</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container main-content">
+        <!-- Sección de Spring Framework -->
+        <section id="spring-content">
+            <p class="subtitle">Resumen completo sobre Spring Framework y sus componentes</p>
+            
+            <div class="content-section">
+                <h3>¿Qué es Spring Framework?</h3>
+                <p>Spring Framework es un framework de código abierto para el desarrollo de aplicaciones empresariales en Java. Proporciona una plataforma completa para el desarrollo de aplicaciones, desde la capa de persistencia hasta la capa web.</p>
+                <p>Fue creado por Rod Johnson en 2003 y se ha convertido en el estándar de facto para el desarrollo de aplicaciones Java empresariales, gracias a su enfoque en la simplicidad, la testabilidad y la inversión de control (IoC).</p>
+                
+                <h4>Características principales de Spring</h4>
+                <ul>
+                    <li><strong>Inversión de Control (IoC):</strong> Gestiona el ciclo de vida y las dependencias de los objetos</li>
+                    <li><strong>Inyección de Dependencias (DI):</strong> Permite la inyección automática de dependencias</li>
+                    <li><strong>Programación Orientada a Aspectos (AOP):</strong> Separa las preocupaciones transversales</li>
+                    <li><strong>Arquitectura modular:</strong> Permite usar solo los módulos necesarios</li>
+                    <li><strong>Integración con otras tecnologías:</strong> Soporte para JPA, Hibernate, JDBC, etc.</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h3>Módulos principales de Spring</h3>
+                
+                <div class="component-grid">
+                    <div class="component-card">
+                        <div class="component-icon">⚙️</div>
+                        <div class="component-title">Spring Core</div>
+                        <p>Proporciona la funcionalidad fundamental de IoC y Dependency Injection. Es el módulo base de todo el framework.</p>
+                    </div>
+                    
+                    <div class="component-card">
+                        <div class="component-icon">🌐</div>
+                        <div class="component-title">Spring MVC</div>
+                        <p>Framework web que implementa el patrón Model-View-Controller para aplicaciones web.</p>
+                    </div>
+                    
+                    <div class="component-card">
+                        <div class="component-icon">💾</div>
+                        <div class="component-title">Spring Data</div>
+                        <p>Simplifica el acceso a datos y proporciona un modelo de programación consistente.</p>
+                    </div>
+                    
+                    <div class="component-card">
+                        <div class="component-icon">🔒</div>
+                        <div class="component-title">Spring Security</div>
+                        <p>Proporciona autenticación y autorización robustas para aplicaciones empresariales.</p>
+                    </div>
+                    
+                    <div class="component-card">
+                        <div class="component-icon">📧</div>
+                        <div class="component-title">Spring Boot</div>
+                        <p>Facilita la creación de aplicaciones Spring listas para producción con configuración mínima.</p>
+                    </div>
+                    
+                    <div class="component-card">
+                        <div class="component-icon">🔄</div>
+                        <div class="component-title">Spring Integration</div>
+                        <p>Proporciona patrones de integración empresarial para conectar sistemas heterogéneos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>Ejemplo de aplicación Spring Boot</h3>
+                <p>A continuación se muestra un ejemplo básico de una aplicación Spring Boot con un controlador REST:</p>
+                
+                <h4>1. Clase principal de la aplicación</h4>
+                <div class="code-container">
+                    <span class="code-annotation">@SpringBootApplication</span><br>
+                    <span class="code-keyword">public class</span> <span class="code-class">MiAplicacion</span> {<br>
+                    &nbsp;&nbsp;<span class="code-keyword">public static void</span> <span class="code-function">main</span>(String[] args) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;SpringApplication.<span class="code-function">run</span>(MiAplicacion.<span class="code-keyword">class</span>, args);<br>
+                    &nbsp;&nbsp;}<br>
+                    }
+                </div>
+                
+                <h4>2. Controlador REST</h4>
+                <div class="code-container">
+                    <span class="code-annotation">@RestController</span><br>
+                    <span class="code-annotation">@RequestMapping</span>(<span class="code-string">"/api/usuarios"</span>)<br>
+                    <span class="code-keyword">public class</span> <span class="code-class">UsuarioController</span> {<br><br>
+                    &nbsp;&nbsp;<span class="code-keyword">private final</span> UsuarioService usuarioService;<br><br>
+                    &nbsp;&nbsp;<span class="code-annotation">@Autowired</span><br>
+                    &nbsp;&nbsp;<span class="code-keyword">public</span> <span class="code-function">UsuarioController</span>(UsuarioService usuarioService) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">this</span>.usuarioService = usuarioService;<br>
+                    &nbsp;&nbsp;}<br><br>
+                    &nbsp;&nbsp;<span class="code-annotation">@GetMapping</span><br>
+                    &nbsp;&nbsp;<span class="code-keyword">public</span> List&lt;Usuario&gt; <span class="code-function">obtenerTodos</span>() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> usuarioService.<span class="code-function">obtenerTodos</span>();<br>
+                    &nbsp;&nbsp;}<br><br>
+                    &nbsp;&nbsp;<span class="code-annotation">@GetMapping</span>(<span class="code-string">"/{id}"</span>)<br>
+                    &nbsp;&nbsp;<span class="code-keyword">public</span> Usuario <span class="code-function">obtenerPorId</span>(<span class="code-annotation">@PathVariable</span> Long id) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> usuarioService.<span class="code-function">obtenerPorId</span>(id);<br>
+                    &nbsp;&nbsp;}<br><br>
+                    &nbsp;&nbsp;<span class="code-annotation">@PostMapping</span><br>
+                    &nbsp;&nbsp;<span class="code-keyword">public</span> Usuario <span class="code-function">crear</span>(<span class="code-annotation">@RequestBody</span> Usuario usuario) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> usuarioService.<span class="code-function">guardar</span>(usuario);<br>
+                    &nbsp;&nbsp;}<br>
+                    }
+                </div>
+                
+                <h4>3. Servicio con anotaciones Spring</h4>
+                <div class="code-container">
+                    <span class="code-annotation">@Service</span><br>
+                    <span class="code-keyword">public class</span> <span class="code-class">UsuarioService</span> {<br><br>
+                    &nbsp;&nbsp;<span class="code-keyword">private final</span> UsuarioRepository usuarioRepository;<br><br>
+                    &nbsp;&nbsp;<span class="code-annotation">@Autowired</span><br>
+                    &nbsp;&nbsp;<span class="code-keyword">public</span> <span class="code-function">UsuarioService</span>(UsuarioRepository usuarioRepository) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">this</span>.usuarioRepository = usuarioRepository;<br>
+                    &nbsp;&nbsp;}<br><br>
+                    &nbsp;&nbsp;<span class="code-keyword">public</span> List&lt;Usuario&gt; <span class="code-function">obtenerTodos</span>() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> usuarioRepository.<span class="code-function">findAll</span>();<br>
+                    &nbsp;&nbsp;}<br><br>
+                    &nbsp;&nbsp;<span class="code-keyword">public</span> Usuario <span class="code-function">obtenerPorId</span>(Long id) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> usuarioRepository.<span class="code-function">findById</span>(id)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<span class="code-function">orElseThrow</span>(() -> <span class="code-keyword">new</span> UsuarioNoEncontradoException(id));<br>
+                    &nbsp;&nbsp;}<br><br>
+                    &nbsp;&nbsp;<span class="code-keyword">public</span> Usuario <span class="code-function">guardar</span>(Usuario usuario) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> usuarioRepository.<span class="code-function">save</span>(usuario);<br>
+                    &nbsp;&nbsp;}<br>
+                    }
+                </div>
+                
+                <h4>4. Configuración de base de datos</h4>
+                <div class="code-container">
+                    <span class="code-annotation">@Configuration</span><br>
+                    <span class="code-annotation">@EnableJpaRepositories</span>(basePackages = <span class="code-string">"com.ejemplo.repository"</span>)<br>
+                    <span class="code-annotation">@EntityScan</span>(basePackages = <span class="code-string">"com.ejemplo.model"</span>)<br>
+                    <span class="code-keyword">public class</span> <span class="code-class">DatabaseConfig</span> {<br><br>
+                    &nbsp;&nbsp;<span class="code-annotation">@Bean</span><br>
+                    &nbsp;&nbsp;<span class="code-annotation">@ConfigurationProperties</span>(prefix = <span class="code-string">"spring.datasource"</span>)<br>
+                    &nbsp;&nbsp;<span class="code-keyword">public</span> DataSource <span class="code-function">dataSource</span>() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> DataSourceBuilder.<span class="code-function">create</span>().<span class="code-function">build</span>();<br>
+                    &nbsp;&nbsp;}<br><br>
+                    &nbsp;&nbsp;<span class="code-annotation">@Bean</span><br>
+                    &nbsp;&nbsp;<span class="code-keyword">public</span> LocalContainerEntityManagerFactoryBean <span class="code-function">entityManagerFactory</span>() {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;LocalContainerEntityManagerFactoryBean em = <span class="code-keyword">new</span> LocalContainerEntityManagerFactoryBean();<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;em.<span class="code-function">setDataSource</span>(<span class="code-function">dataSource</span>());<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;em.<span class="code-function">setPackagesToScan</span>(<span class="code-string">"com.ejemplo.model"</span>);<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;em.<span class="code-function">setJpaVendorAdapter</span>(<span class="code-keyword">new</span> HibernateJpaVendorAdapter());<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> em;<br>
+                    &nbsp;&nbsp;}<br>
+                    }
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>Ventajas y desventajas de Spring Framework</h3>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-card advantage">
+                        <div class="comparison-title">✅ Ventajas</div>
+                        <ul>
+                            <li>Arquitectura modular y flexible</li>
+                            <li>Gran ecosistema y comunidad</li>
+                            <li>Excelente integración con otras tecnologías</li>
+                            <li>Facilita el testing de aplicaciones</li>
+                            <li>Reducción del código boilerplate</li>
+                            <li>Soporte empresarial robusto</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="comparison-card disadvantage">
+                        <div class="comparison-title">❌ Desventajas</div>
+                        <ul>
+                            <li>Curva de aprendizaje pronunciada</li>
+                            <li>Puede ser complejo para aplicaciones simples</li>
+                            <li>Configuración inicial puede ser extensa</li>
+                            <li>Consumo de memoria relativamente alto</li>
+                            <li>Requiere buen conocimiento de Java</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>Proyectos relacionados con Spring</h3>
+                <p>El ecosistema Spring incluye numerosos proyectos especializados:</p>
+                
+                <div class="example-grid">
+                    <div class="example-card">
+                        <div class="example-title">Spring Boot</div>
+                        <p>Facilita la creación de aplicaciones Spring autónomas con configuración automática.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">Spring Cloud</div>
+                        <p>Proporciona herramientas para desarrollar aplicaciones distribuidas y microservicios.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">Spring Data</div>
+                        <p>Simplifica el acceso a datos con repositorios y abstracciones consistentes.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">Spring Security</div>
+                        <p>Framework de seguridad robusto para autenticación y autorización.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">Spring Batch</div>
+                        <p>Proporciona procesamiento por lotes para operaciones empresariales.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">Spring Integration</div>
+                        <p>Facilita la integración de aplicaciones mediante patrones empresariales.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>Anotaciones principales de Spring</h3>
+                <p>Spring utiliza anotaciones para simplificar la configuración y el desarrollo:</p>
+                
+                <div class="example-grid">
+                    <div class="example-card">
+                        <div class="example-title">@Component</div>
+                        <p>Marca una clase como un componente Spring para que sea detectado automáticamente.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">@Service</div>
+                        <p>Especialización de @Component para clases de servicio.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">@Repository</div>
+                        <p>Especialización de @Component para clases de acceso a datos.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">@Controller / @RestController</div>
+                        <p>Marca una clase como controlador web o REST.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">@Autowired</div>
+                        <p>Inyecta dependencias automáticamente.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">@Configuration</div>
+                        <p>Marca una clase como fuente de definiciones de beans.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de información personal -->
+        <section id="personal-info">
+            <h2>Información del Estudiante</h2>
+            
+            <div class="personal-grid">
+                <div class="personal-card">
+                    <div class="personal-icon">👤</div>
+                    <div class="personal-content">
+                        <h3>Nombre Completo</h3>
+                        <p>Edidson Rodriguez</p>
+                    </div>
+                </div>
+                
+                <div class="personal-card">
+                    <div class="personal-icon">🎓</div>
+                    <div class="personal-content">
+                        <h3>Matrícula</h3>
+                        <p>100053133</p>
+                    </div>
+                </div>
+                
+                <div class="personal-card">
+                    <div class="personal-icon">📚</div>
+                    <div class="personal-content">
+                        <h3>Materia</h3>
+                        <p>Laboratorio de Programación III</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Edidson Rodriguez - Matrícula: 100053133 - Laboratorio de Programación III</p>
+        </div>
+    </footer>
+</body>
+</html>
